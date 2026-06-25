@@ -195,6 +195,11 @@ button.primary:hover:not(:disabled) { background: #d4c4a8; border-color: #d4c4a8
 /* drag target */
 .tile.drag-over { border-color: #b8a88a; box-shadow: 0 0 0 2px rgba(184,168,138,.2); }
 
+/* hide all upload UI during play */
+.grid.playing .upload-panel,
+.grid.playing .replace-hud,
+.grid.playing .url-panel { display: none !important; }
+
 /* ── Lock-in (solving) ── */
 .grid.solving .tile:not(.win-tile) {
   filter: brightness(0.06) saturate(0);

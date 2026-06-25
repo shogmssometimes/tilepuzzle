@@ -424,7 +424,7 @@ async function loadFromHash() {
     location.hash = ''; return false;
   }
 
-  setStatus('Loading shared puzzle\u2026');
+  showLoader('Loading puzzle\u2026');
 
   await Promise.all(state.t.map((url, i) => {
     if (!url) return Promise.resolve();
@@ -440,13 +440,14 @@ async function loadFromHash() {
   state.s.forEach(idx => { if (pieces[idx]) solIds.add(pieces[idx].id); });
 
   if (solIds.size !== 3) {
+    hideLoader();
     setStatus('Shared puzzle has an invalid solution — opening in setup mode.');
     render(); return false;
   }
 
-  render();
-  setStatus('Shared puzzle loaded \u2014 starting\u2026');
-  setTimeout(() => beginPlay(), 700);
+  // Start play immediately (hides markers) then fade out loader
+  beginPlay();
+  hideLoader();
   return true;
 }
 
@@ -462,6 +463,10 @@ function render() {
     const rb     = t.querySelector('.right-btn');
     const col    = i % COLS;
 
+    // Always close any open URL input panel
+    t.querySelector('.url-panel').hidden = true;
+    Object.assign(t.querySelector('.upload-panel').style, { opacity: '', pointerEvents: '' });
+
     if (p) {
       img.src = p.src; img.style.display = 'block';
       empty.style.display = 'none';
@@ -471,8 +476,8 @@ function render() {
       playH.style.display  = phase === 'play'  ? '' : 'none';
     } else {
       img.removeAttribute('src'); img.style.display = 'none';
-      empty.style.display = '';
-      t.classList.add('empty');
+      empty.style.display = phase === 'setup' ? '' : 'none';
+      t.classList.toggle('empty', phase === 'setup');
       t.draggable = false;
       repHud.style.display = 'none';
       playH.style.display  = 'none';
@@ -506,6 +511,29 @@ function updateStatus() {
   else if (m === 3) setStatus('3 tiles marked. Press Play when ready, or copy the share link.');
   else if (n >= 3)  setStatus(`${n} tiles uploaded. Enable Mark Solution and pick 3.`);
   else              setStatus(`${n} tile${n !== 1 ? 's' : ''} uploaded. Click any empty tile to add an image.`);
+}
+
+/* ── Loading overlay ── */
+function showLoader(msg) {
+  let el = document.getElementById('loader');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'loader';
+    el.style.cssText = 'position:fixed;inset:0;z-index:300;background:#0c0b0e;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;transition:opacity .4s ease';
+    el.innerHTML = `<svg width="48" height="48" viewBox="0 0 48 48" fill="none" style="animation:spin 1.2s linear infinite"><circle cx="24" cy="24" r="20" stroke="#2e2a24" stroke-width="4"/><path d="M24 4a20 20 0 0 1 20 20" stroke="#c49020" stroke-width="4" stroke-linecap="round"/></svg><div style="font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:#3e3a34">${msg}</div><style>@keyframes spin{to{transform:rotate(360deg)}}</style>`;
+    document.body.appendChild(el);
+  } else {
+    el.querySelector('div').textContent = msg;
+    el.style.opacity = '1';
+    el.style.pointerEvents = 'auto';
+  }
+}
+function hideLoader() {
+  const el = document.getElementById('loader');
+  if (!el) return;
+  el.style.opacity = '0';
+  el.style.pointerEvents = 'none';
+  setTimeout(() => el.remove(), 420);
 }
 
 /* ── Service Worker ── */
