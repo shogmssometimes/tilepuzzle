@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <meta name="theme-color" content="#0c0b0e"/>
+  <meta name="description" content="An image tile matching puzzle"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+  <meta name="apple-mobile-web-app-title" content="Puzzle"/>
+  <link rel="manifest" href="manifest.json"/>
+  <link rel="apple-touch-icon" href="icon.svg"/>
+  <link rel="stylesheet" href="styles.css"/>
+  <title>Puzzle</title>
+</head>
+<body>
+  <div class="toolbar" id="toolbar">
+    <button id="mark-btn" disabled>&#9734; Mark Solution</button>
+    <button id="share-btn" style="display:none">&#8682; Share</button>
+    <button id="start-btn" class="primary" disabled>Play &#8594;</button>
+    <button id="shuffle-btn" style="display:none">Shuffle</button>
+  </div>
+  <div class="status" id="status">Click any tile to add an image.</div>
+  <div class="grid-wrap">
+    <div class="grid" id="grid"></div>
+  </div>
+  <div class="win" id="win">
+    <div class="win-title" id="win-title">
+      <span>S</span><span>O</span><span>L</span><span>V</span><span>E</span><span>D</span>
+    </div>
+    <div class="win-tiles" id="win-tiles"></div>
+    <button class="primary" id="replay-btn">Play Again</button>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

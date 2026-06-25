@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#0c0b0e"/>
+  <!-- 3x3 tile grid, middle row highlighted gold -->
+  <rect x="56"  y="56"  width="120" height="120" rx="14" fill="#1e1c18"/>
+  <rect x="196" y="56"  width="120" height="120" rx="14" fill="#1e1c18"/>
+  <rect x="336" y="56"  width="120" height="120" rx="14" fill="#1e1c18"/>
+  <rect x="56"  y="196" width="120" height="120" rx="14" fill="#c49020"/>
+  <rect x="196" y="196" width="120" height="120" rx="14" fill="#c49020"/>
+  <rect x="336" y="196" width="120" height="120" rx="14" fill="#c49020"/>
+  <rect x="56"  y="336" width="120" height="120" rx="14" fill="#1e1c18"/>
+  <rect x="196" y="336" width="120" height="120" rx="14" fill="#1e1c18"/>
+  <rect x="336" y="336" width="120" height="120" rx="14" fill="#1e1c18"/>
+  <!-- bracket overlays on middle row -->
+  <path d="M56,248 L56,196 L108,196" fill="none" stroke="#fde08a" stroke-width="12" stroke-linecap="square"/>
+  <path d="M456,248 L456,196 L404,196" fill="none" stroke="#fde08a" stroke-width="12" stroke-linecap="square"/>
+  <path d="M56,264 L56,316 L108,316"  fill="none" stroke="#fde08a" stroke-width="12" stroke-linecap="square"/>
+  <path d="M456,264 L456,316 L404,316" fill="none" stroke="#fde08a" stroke-width="12" stroke-linecap="square"/>
+</svg>

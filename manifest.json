@@ -1,0 +1,14 @@
+{
+  "name": "Tile Puzzle",
+  "short_name": "Puzzle",
+  "description": "An image tile matching puzzle",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0c0b0e",
+  "theme_color": "#0c0b0e",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
