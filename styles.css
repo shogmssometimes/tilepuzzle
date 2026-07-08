@@ -100,6 +100,9 @@ button.primary:hover:not(:disabled) { background: #d4c4a8; border-color: #d4c4a8
 .tile.empty:hover .upload-panel { opacity: 1; pointer-events: auto; }
 
 /* url input panel */
+/* hidden attribute must win over display:flex */
+[hidden] { display: none !important; }
+
 .url-panel {
   position: absolute; inset: 0;
   display: flex; flex-direction: column;

@@ -48,7 +48,7 @@ function buildTile(i) {
       <button class="sm-btn file-btn">&#128193; File</button>
       <button class="sm-btn url-btn">&#128279; URL</button>
     </div>
-    <div class="url-panel" hidden>
+    <div class="url-panel" style="display:none">
       <input class="url-input" type="url" placeholder="https://i.imgur.com/&#8230;" autocomplete="off"/>
       <div class="url-row">
         <button class="sm-btn url-load">Load</button>
@@ -113,13 +113,13 @@ function buildTile(i) {
 /* ── URL panel helpers ── */
 function showUrlPanel(i) {
   const t = tiles[i];
-  t.querySelector('.url-panel').hidden = false;
+  t.querySelector('.url-panel').style.display = 'flex';
   t.querySelector('.url-input').focus();
   Object.assign(t.querySelector('.upload-panel').style, { opacity: '0', pointerEvents: 'none' });
 }
 function hideUrlPanel(i) {
   const t = tiles[i];
-  t.querySelector('.url-panel').hidden = true;
+  t.querySelector('.url-panel').style.display = 'none';
   t.querySelector('.url-input').value = '';
   Object.assign(t.querySelector('.upload-panel').style, { opacity: '', pointerEvents: '' });
 }
@@ -464,7 +464,7 @@ function render() {
     const col    = i % COLS;
 
     // Always close any open URL input panel
-    t.querySelector('.url-panel').hidden = true;
+    t.querySelector('.url-panel').style.display = 'none';
     Object.assign(t.querySelector('.upload-panel').style, { opacity: '', pointerEvents: '' });
 
     if (p) {
